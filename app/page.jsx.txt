@@ -1,0 +1,85 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { CheckCircle } from "lucide-react";
+
+export default function PDVLanding() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Hero */}
+      <section className="px-6 py-20 max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            O sistema PDV que faz o pequeno varejo <span className="text-green-600">crescer</span>
+          </h1>
+          <p className="text-lg mb-6">
+            Controle vendas, estoque e caixa em um único sistema simples, rápido e feito para quem não pode errar.
+          </p>
+          <div className="flex gap-4">
+            <Button className="text-lg px-6 py-4">Implantação gratuita</Button>
+            <Button variant="outline" className="text-lg px-6 py-4">Ver como funciona</Button>
+          </div>
+        </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <img
+            src="https://placehold.co/600x400"
+            alt="Dashboard PDV"
+            className="rounded-2xl shadow-lg"
+          />
+        </motion.div>
+      </section>
+
+      {/* Benefícios */}
+      <section className="px-6 py-16 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-10 text-center">
+            Por que trocar seu sistema agora?
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {["Evite erros fiscais", "Venda mais rápido", "Tenha controle total"].map((item) => (
+              <Card key={item} className="rounded-2xl shadow-sm">
+                <CardContent className="p-6">
+                  <CheckCircle className="text-green-600 mb-4" />
+                  <h3 className="text-xl font-semibold mb-2">{item}</h3>
+                  <p className="text-sm">
+                    Sistema preparado para a nova realidade do varejo e da reforma tributária.
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Prova social */}
+      <section className="px-6 py-16 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold mb-10 text-center">
+          Quem usa, não volta atrás
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="rounded-2xl">
+            <CardContent className="p-6">
+              <p className="italic">"Troquei de sistema em um dia e hoje tenho controle total do caixa."</p>
+              <span className="block mt-4 font-semibold">— Mercado São José</span>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl">
+            <CardContent className="p-6">
+              <p className="italic">"Implantação rápida e suporte que resolve."</p>
+              <span className="block mt-4 font-semibold">— Distribuidora Boa Água</span>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* CTA final */}
+      <section className="px-6 py-20 bg-green-600 text-white text-center">
+        <h2 className="text-3xl font-bold mb-6">Quer parar de perder tempo e dinheiro?</h2>
+        <p className="mb-6">Entre agora para a lista de implantação gratuita.</p>
+        <Button variant="secondary" className="text-lg px-8 py-4">
+          Falar no WhatsApp
+        </Button>
+      </section>
+    </div>
+  );
+}
